@@ -1,6 +1,6 @@
 # Dépannage : nextcloud-user-simulator
 
-Ouvrez le dernier journal dans `logs/`, cherchez la **première** ligne `ERREUR`, `ÉCHEC` ou `ATTENTION`, puis la capture indiquée dans `artifacts/`. Pour isoler un problème, relancez avec 2 ou 3 utilisateurs et `"autoCleanup": false`. Voir aussi [README.md](README.md) et [INSTALL.md](INSTALL.md).
+Ouvrir le dernier journal dans `logs/`, chercher la **première** ligne `ERREUR`, `ÉCHEC` ou `ATTENTION`, puis la capture indiquée dans `artifacts/`. Pour isoler un problème, relancer avec 2 ou 3 utilisateurs et `"autoCleanup": false`. Voir aussi [README.md](README.md) et [INSTALL.md](INSTALL.md).
 
 ## Installation et lancement
 

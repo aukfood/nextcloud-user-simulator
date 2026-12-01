@@ -16,7 +16,7 @@ cd nextcloud-user-simulator
 
 Les scripts à lancer sont `conductor.sh`, `leader.js`, `follower.js`, `setup.js` et `cleanup.js`. L’édition de documents passe par `lib/office.js`. Le modèle de scénario est `scenario.example.json`.
 
-Pour une campagne sur plusieurs PC avec `conductor.sh`, installez aussi rsync et le client SSH :
+Pour une campagne sur plusieurs PC avec `conductor.sh`, installer aussi rsync et le client SSH :
 
 ```bash
 sudo apt-get install -y rsync openssh-client
@@ -24,7 +24,7 @@ sudo apt-get install -y rsync openssh-client
 
 ## 2. Node.js 20 ou plus
 
-Vérifiez avec `node -v`. Si la version est inférieure à 20, installez Node 22 (au choix : nvm, ou Node système avec NodeSource).
+Vérifier avec `node -v`. Si la version est inférieure à 20, installer Node 22 (au choix : nvm, ou Node système avec NodeSource).
 
 ```bash
 # nvm (dans le compte utilisateur)
@@ -51,7 +51,7 @@ npm ci
 npx playwright install chromium
 ```
 
-Si `package-lock.json` est absent, utilisez `npm install` à la place de `npm ci`. S’il manque des bibliothèques système :
+Si `package-lock.json` est absent, utiliser `npm install` à la place de `npm ci`. S’il manque des bibliothèques système :
 
 ```bash
 sudo npx playwright install-deps chromium
@@ -63,11 +63,11 @@ sudo npx playwright install-deps chromium
 cp scenario.example.json scenario.json
 ```
 
-Renseignez l’URL Nextcloud et les mots de passe. Les clés qui commencent par `_` sont des commentaires. Les notions de scénario et de comportements, un exemple commenté et la liste de tous les paramètres sont dans le [README.md](README.md).
+Renseigner l’URL Nextcloud et les mots de passe. Les clés qui commencent par `_` sont des commentaires. Les notions de scénario et de comportements, un exemple commenté et la liste de tous les paramètres sont dans le [README.md](README.md).
 
 ## 5. Médias
 
-Créez le dossier `media/` et indiquez-le dans `scenario.json` : `"mediaDir": "./media"`.
+Créer le dossier `media/` et l’indiquer dans `scenario.json` : `"mediaDir": "./media"`.
 
 Noms attendus : `cam1.y4m` à `cam3.y4m`, `audio1.wav` à `audio3.wav`, `screen1.mp4`. En mode `office` seul, aucun média n’est nécessaire. Sinon, seuls les fichiers vraiment utilisés sont exigés.
 
@@ -77,7 +77,7 @@ Encodage, choisi pour rester proche d’une visio Talk typique :
 - Micro (`audio1.wav` à `audio3.wav`) : 48 kHz, PCM 16 bits, mono. Un micro de visio est typiquement mono, et le fichier est deux fois plus léger qu’en stéréo pour le PC injecteur.
 - Partage d’écran (`screen1.mp4`) : MP4, H.264 (profil baseline), yuv420p, 1280×720, **5 images par seconde**, sans piste audio. C’est réaliste pour un partage de slides ou de documents. Le navigateur envoie la vidéo à la cadence du fichier.
 
-Les fichiers `.y4m` ne sont pas compressés : trois webcams 1280×720 à 30 i/s pendant 30 s pèsent environ 3,7 Go. Les mires et sons synthétiques ci-dessous servent à préparer l’outil. Pour des tests plus réalistes, préférez de vraies vidéos et de vrais sons, aux mêmes formats et encodages. Pour comparer des tests entre eux, gardez les mêmes fichiers.
+Les fichiers `.y4m` ne sont pas compressés : trois webcams 1280×720 à 30 i/s pendant 30 s pèsent environ 3,7 Go. Les mires et sons synthétiques ci-dessous servent à préparer l’outil. Pour des tests plus réalistes, préférer de vraies vidéos et de vrais sons, aux mêmes formats et encodages. Pour comparer des tests entre eux, garder les mêmes fichiers.
 
 ### Génération
 
@@ -104,8 +104,8 @@ cd ..
 
 ## 6. Collabora Office ou Nextcloud Office (Euro-Office)
 
-Pour Collabora Office, rien à régler pour la page d’accueil ni la fenêtre d’avis : le script s’en occupe. N’activez pas le mode « home » de Collabora Office pour un test de charge : il limite à 20 connexions et 10 documents.
+Pour Collabora Office, rien à régler pour la page d’accueil ni la fenêtre d’avis : le script s’en occupe. Ne pas activer le mode « home » de Collabora Office pour un test de charge : il limite à 20 connexions et 10 documents.
 
-Pour Nextcloud Office (Euro-Office), rien à régler côté nextcloud-user-simulator. Dans Nextcloud, n’activez qu’un seul des deux connecteurs.
+Pour Nextcloud Office (Euro-Office), rien à régler côté nextcloud-user-simulator. Dans Nextcloud, n’activer qu’un seul des deux connecteurs.
 
 Pour lancer un test, voir le [README.md](README.md).

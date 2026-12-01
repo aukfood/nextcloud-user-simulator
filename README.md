@@ -1,6 +1,6 @@
 # nextcloud-user-simulator
 
-L'outil **nextcloud-user-simulator** est un ensemble de scripts [Playwright](https://playwright.dev/) qui simule de vrais utilisateurs [Nextcloud](https://nextcloud.com/) pour mesurer la charge que supportent vos serveurs. Chaque utilisateur simulé est un navigateur [Chromium](https://www.chromium.org/) sans interface graphique (headless) : il se connecte, rejoint un appel [Nextcloud Talk](https://nextcloud.com/talk/) avec une fausse webcam et un faux micro, partage son écran ou édite un document dans [Collabora Office](https://www.collaboraonline.com/) ou Nextcloud Office ([Euro-Office](https://github.com/Euro-Office)). L'outil est développé avec l’aide d’assistants IA.
+L'outil **nextcloud-user-simulator** est un ensemble de scripts [Playwright](https://playwright.dev/) qui simule de vrais utilisateurs [Nextcloud](https://nextcloud.com/) pour mesurer la charge des serveurs. Chaque utilisateur simulé est un navigateur [Chromium](https://www.chromium.org/) sans interface graphique (headless) : il se connecte, rejoint un appel [Nextcloud Talk](https://nextcloud.com/talk/) avec une fausse webcam et un faux micro, partage son écran ou édite un document dans [Collabora Office](https://www.collaboraonline.com/) ou Nextcloud Office ([Euro-Office](https://github.com/Euro-Office)). L'outil est développé avec l’aide d’assistants IA.
 
 Le HPB (*High Performance Backend*) est le serveur de signalisation de Talk. TURN (*Traversal Using Relays around NAT*) est le relais qui fait passer l’audio et la vidéo quand une connexion directe est impossible.
 
@@ -8,7 +8,7 @@ Installation : [INSTALL.md](INSTALL.md). Dépannage : [TROUBLESHOOT.md](TROUBLES
 
 ## Scénario et comportements
 
-**Le scénario** est le fichier `scenario.json` que vous rédigez : instance visée, nombre d’utilisateurs, rythme d’arrivée, durée et rôle de chacun. Un même fichier rejoue le même test, pour comparer deux configurations de serveur. Le champ `scenarioType` vaut `talk` (appels seulement, par défaut), `office` (édition de documents seulement) ou `mixed` (les deux en même temps).
+**Le scénario** est le fichier `scenario.json` à rédiger : instance visée, nombre d’utilisateurs, rythme d’arrivée, durée et rôle de chacun. Un même fichier rejoue le même test, pour comparer deux configurations de serveur. Le champ `scenarioType` vaut `talk` (appels seulement, par défaut), `office` (édition de documents seulement) ou `mixed` (les deux en même temps).
 
 **Les comportements** sont les actions de chaque utilisateur simulé. Ils sont écrits dans le code : le scénario décide seulement qui fait quoi et quand.
 
@@ -101,7 +101,7 @@ Avec ce scénario, les fichiers média exigés sont `cam1.y4m` à `cam3.y4m`, `a
 | `credentials.adminPassword` | texte | obligatoire | Mot de passe de ce compte admin. |
 | `credentials.userPassword` | texte | obligatoire | Mot de passe donné à tous les comptes de test. |
 | `scenarioType` | `talk`, `office`, `mixed` | `talk` | Type de campagne (voir plus haut). |
-| `totalUsers` | nombre | obligatoire en `talk` et `mixed` | Nombre d’utilisateurs dans les appels. En `office`, la valeur n’est pas utilisée pour l’appel, mais gardez la ligne. |
+| `totalUsers` | nombre | obligatoire en `talk` et `mixed` | Nombre d’utilisateurs dans les appels. En `office`, la valeur n’est pas utilisée pour l’appel, mais garder la ligne. |
 | `rooms` | nombre (1 ou plus) | obligatoire en `talk` et `mixed` | Nombre de salons Talk créés. |
 | `joinIntervalSec` | secondes | obligatoire en `talk` et `mixed` | Délai entre l’arrivée de deux utilisateurs. |
 | `durationSec` | secondes | obligatoire en `talk` et `mixed` | Durée du plateau après l’arrivée du dernier utilisateur. |
@@ -133,7 +133,7 @@ Avec ce scénario, les fichiers média exigés sont `cam1.y4m` à `cam3.y4m`, `a
 
 ## Prérequis
 
-- Une instance Nextcloud de test avec Talk, un HPB et un serveur TURN, et un serveur d’édition (Collabora Office ou Nextcloud Office (Euro-Office)) si vous testez l’édition, avec un seul connecteur d’édition actif. Sur une instance de production, il faut une autorisation claire et des ressources réservées.
+- Une instance Nextcloud de test avec Talk, un HPB et un serveur TURN, et un serveur d’édition (Collabora Office ou Nextcloud Office (Euro-Office)) pour tester l’édition, avec un seul connecteur d’édition actif. Sur une instance de production, il faut une autorisation claire et des ressources réservées.
 - Un compte admin Nextcloud, et aucun compte réel nommé `user` suivi de chiffres : le nettoyage par défaut supprime **tous** ces comptes.
 - Un ou plusieurs PC ou machines virtuelles Linux (par exemple Debian 13), avec [Node.js](https://nodejs.org/) 20 ou plus, Playwright et son Chromium, et [ffmpeg](https://ffmpeg.org/) pour créer les médias. [Grafana](https://grafana.com/) est optionnel.
 
@@ -149,7 +149,7 @@ npx playwright install chromium
 cp scenario.example.json scenario.json
 ```
 
-Renseignez `scenario.json` et créez les médias du dossier `media/` (commandes `ffmpeg` dans [INSTALL.md](INSTALL.md)). `scenario.json`, `.env`, `media/`, `logs/` et `artifacts/` sont exclus de git.
+Renseigner `scenario.json` et créer les médias du dossier `media/` (commandes `ffmpeg` dans [INSTALL.md](INSTALL.md)). `conductor.conf`, `scenario.json`, `.env`, `media/`, `logs/` et `artifacts/` sont exclus de git.
 
 ## Utilisation
 
@@ -157,7 +157,7 @@ Renseignez `scenario.json` et créez les médias du dossier `media/` (commandes 
 node leader.js scenario.json
 ```
 
-Le leader prépare l’instance, lance les utilisateurs, affiche un bilan, puis nettoie si `setup.autoCleanup` le demande. Pour un premier essai, gardez `"autoCleanup": false`. Un `Ctrl+C` fait quitter l’appel proprement à chacun.
+Le leader prépare l’instance, lance les utilisateurs, affiche un bilan, puis nettoie si `setup.autoCleanup` le demande. Pour un premier essai, garder `"autoCleanup": false`. Un `Ctrl+C` fait quitter l’appel proprement à chacun.
 
 | Script | Rôle |
 |---|---|
@@ -184,7 +184,7 @@ Pour charger un fichier `.env` : `set -a; source .env; set +a`. `conductor.sh` l
 
 ## Plusieurs PC
 
-Si le journal affiche `ATTENTION: PC de test saturé`, répartissez les utilisateurs sur un PC supplémentaire. Chaque PC, leader et followers, doit avoir une installation fonctionnelle du projet (prérequis, dépendances et `git clone`, voir [INSTALL.md](INSTALL.md)) et une horloge synchronisée par NTP.
+Si le journal affiche `ATTENTION: PC de test saturé`, répartir les utilisateurs sur un PC supplémentaire. Chaque PC, leader et followers, doit avoir une installation fonctionnelle du projet (prérequis, dépendances et `git clone`, voir [INSTALL.md](INSTALL.md)) et une horloge synchronisée par NTP.
 
 ### Avec `conductor.sh`
 
@@ -220,18 +220,16 @@ Codes de fin : 0 (complet), 2 (incomplet), 1 (erreur). Aide : `./conductor.sh --
 
 ### Sans `conductor.sh`
 
-Lancez le leader 2 à 3 minutes avant `START_AT`, copiez `logs/rooms.json` (et `logs/docs.json`) sur chaque follower dès qu’il est écrit, puis lancez les followers avec le même `START_AT` et des plages qui ne se chevauchent pas :
+Lancer le leader 2 à 3 minutes avant `START_AT`, copier `logs/rooms.json` (et `logs/docs.json`) sur chaque follower dès qu’il est écrit, puis lancer les followers avec le même `START_AT` et des plages qui ne se chevauchent pas :
 
 ```bash
 START_AT="2026-11-10T15:00:00+01:00" USER_FROM=1 USER_TO=2 node leader.js scenario.json     # PC leader
 START_AT="2026-11-10T15:00:00+01:00" USER_FROM=3 USER_TO=4 node follower.js scenario.json   # PC follower
 ```
 
-Le nettoyage automatique est alors ignoré : lancez `cleanup.js` à la fin. Les règles sur les éditeurs sont dans [TROUBLESHOOT.md](TROUBLESHOOT.md).
+Le nettoyage automatique est alors ignoré : lancer `cleanup.js` à la fin. Les règles sur les éditeurs sont dans [TROUBLESHOOT.md](TROUBLESHOOT.md).
 
 ## Après un test
-
-Les journaux sont dans `logs/`, les captures dans `artifacts/`. Les noms contiennent le nom du PC (ici `pclinux`) et l’identifiant du run.
 
 Les journaux et mesures sont dans `logs/`, les captures d’écran dans `artifacts/`. Les noms de fichiers contiennent le nom du PC (ici `pclinux`) et l’identifiant du run.
 
@@ -250,19 +248,19 @@ node cleanup.js scenario.json --rooms-only    # garde les comptes
 node cleanup.js scenario.json --users-only    # garde salons et documents
 ```
 
-Avec Grafana (`GRAFANA_URL` et `GRAFANA_TOKEN`), chaque phase du test apparaît comme une annotation `nextcloud-user-simulator`. Le tableau de bord d’exemple `grafana/dashboard-nextcloud-user-simulator.json` attend [Prometheus](https://prometheus.io/) avec node_exporter (étiquette `vm`), cAdvisor et eturnal : adaptez les requêtes à votre supervision.
+Avec Grafana (`GRAFANA_URL` et `GRAFANA_TOKEN`), chaque phase du test apparaît comme une annotation `nextcloud-user-simulator`. Le tableau de bord d’exemple `grafana/dashboard-nextcloud-user-simulator.json` attend [Prometheus](https://prometheus.io/) avec node_exporter (étiquette `vm`), cAdvisor et eturnal : adapter les requêtes à la supervision en place.
 
 ## Limites
 
 - **Chaque utilisateur simulé est un Chromium complet** : la charge est réaliste, mais le PC de test sature vite. Au-delà de 85 % de CPU, l’outil écrit `ATTENTION: PC de test saturé` et les mesures côté serveur ne sont plus fiables.
-- **Mesurer par paliers.** Lancez le même scénario avec 2, 4, 6 puis 8 utilisateurs : si la charge des serveurs augmente de façon linéaire, ces mesures suffisent pour extrapoler.
+- **Mesurer par paliers.** Lancer le même scénario avec 2, 4, 6 puis 8 utilisateurs : si la charge des serveurs augmente de façon linéaire, ces mesures suffisent pour extrapoler.
 - **Interface en français ou en anglais.** Les boutons sont retrouvés par leurs libellés : une autre langue ou une nouvelle version de Talk ou des éditeurs peut casser un comportement. Les sélecteurs sont dans `lib/common.js` (objet `SEL`).
-- **Certificats vérifiés par défaut.** Pour un certificat auto-signé, utilisez `"insecureTls": true` ou `INSECURE_TLS=1`, sur une instance de test seulement.
-- **Pas de garantie de capacité.** Pour comparer deux tests, gardez les mêmes médias et le même scénario.
+- **Certificats vérifiés par défaut.** Pour un certificat auto-signé, utiliser `"insecureTls": true` ou `INSECURE_TLS=1`, sur une instance de test seulement.
+- **Pas de garantie de capacité.** Pour comparer deux tests, garder les mêmes médias et le même scénario.
 
 ## Signaler un bug ou contribuer
 
-En cas de problème, consultez d’abord [TROUBLESHOOT.md](TROUBLESHOOT.md). Pour signaler un bug ou proposer une amélioration, ouvrez un [ticket](https://github.com/aukfood/nextcloud-user-simulator/issues).
+En cas de problème, consulter d’abord [TROUBLESHOOT.md](TROUBLESHOOT.md). Pour signaler un bug ou proposer une amélioration, ouvrir un [ticket](https://github.com/aukfood/nextcloud-user-simulator/issues).
 
 ## Licence
 

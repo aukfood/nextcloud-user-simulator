@@ -10,7 +10,12 @@ import fs from 'node:fs';
 import { makeLogger, applyCredentials, applyTlsSetting } from './lib/common.js';
 import { cleanup } from './lib/provision.js';
 
-const cfg = JSON.parse(fs.readFileSync(process.argv[2] || 'scenario.json', 'utf8'));
+const scenarioFile = process.argv[2] || 'scenario.json';
+if (!fs.existsSync(scenarioFile)) {
+  console.error(`${scenarioFile} introuvable : copier scenario.example.json en scenario.json puis le renseigner.`);
+  process.exit(1);
+}
+const cfg = JSON.parse(fs.readFileSync(scenarioFile, 'utf8'));
 applyCredentials(cfg);
 const log = makeLogger('cleanup');
 applyTlsSetting(cfg, log);
