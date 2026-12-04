@@ -1,6 +1,6 @@
 # nextcloud-user-simulator
 
-L'outil **nextcloud-user-simulator** est un ensemble de scripts [Playwright](https://playwright.dev/) qui simule de vrais utilisateurs [Nextcloud](https://nextcloud.com/) pour mesurer la charge des serveurs. Chaque utilisateur simulé est un navigateur [Chromium](https://www.chromium.org/) sans interface graphique (headless) : il se connecte, rejoint un appel [Nextcloud Talk](https://nextcloud.com/talk/) avec une fausse webcam et un faux micro, partage son écran ou édite un document dans [Collabora Office](https://www.collaboraonline.com/) ou Nextcloud Office ([Euro-Office](https://github.com/Euro-Office)). L'outil est développé avec l’aide d’assistants IA.
+L'outil **nextcloud-user-simulator** est un ensemble de scripts [Playwright](https://playwright.dev/) qui simule de vrais utilisateurs [Nextcloud](https://nextcloud.com/) pour mesurer la charge des serveurs. Chaque utilisateur simulé est un navigateur [Chromium](https://www.chromium.org/) sans interface graphique (headless) : il se connecte, rejoint un appel [Nextcloud Talk](https://nextcloud.com/talk/) avec une fausse webcam et un faux micro, partage son écran ou édite un document dans [Collabora Office](https://www.collaboraonline.com/) ou [Euro-Office/OnlyOffice](https://github.com/Euro-Office). L'outil est développé avec l’aide d’assistants IA.
 
 Le HPB (*High Performance Backend*) est le serveur de signalisation de Talk. TURN (*Traversal Using Relays around NAT*) est le relais qui fait passer l’audio et la vidéo quand une connexion directe est impossible.
 
@@ -8,7 +8,7 @@ Installation : [INSTALL.md](INSTALL.md). Dépannage : [TROUBLESHOOT.md](TROUBLES
 
 ## Scénario et comportements
 
-**Le scénario** est le fichier `scenario.json` à rédiger : instance visée, nombre d’utilisateurs, rythme d’arrivée, durée et rôle de chacun. Un même fichier rejoue le même test, pour comparer deux configurations de serveur. Le champ `scenarioType` vaut `talk` (appels seulement, par défaut), `office` (édition de documents seulement) ou `mixed` (les deux en même temps).
+**Le scénario** est le fichier `scenario.json` à rédiger : instance visée, nombre d’utilisateurs, rythme d’arrivée, durée et rôle de chacun. Un même fichier rejoue le même test, pour comparer deux configurations de serveur. Le champ `scenarioType` vaut `talk` (appels seulement, par défaut), `office` (édition de documents seulement) ou `mixed` (les deux en même temps). Pour lancer un test Talk seul, mettre `"scenarioType": "talk"` dans `scenario.json`.
 
 **Les comportements** sont les actions de chaque utilisateur simulé. Ils sont écrits dans le code : le scénario décide seulement qui fait quoi et quand.
 
@@ -123,17 +123,18 @@ Avec ce scénario, les fichiers média exigés sont `cam1.y4m` à `cam3.y4m`, `a
 | `office.durationSec` | secondes | 120 | Durée d’édition de chaque éditeur. |
 | `office.joinIntervalSec` | secondes | 1 | Délai entre l’ouverture du document par deux éditeurs. |
 | `office.folder` | nom de dossier | `loadtest-docs` | Dossier du compte admin qui contient les documents. |
-| `office.format` | `docx`, `odt` | `docx` | `docx` est édité par Collabora Office et par Nextcloud Office (Euro-Office). `odt` : Collabora Office seulement. |
-| `office.editor` | `auto`, `collabora`, `nextcloud-office` | `auto` | Contrôle, pas un choix : Nextcloud ouvre l’éditeur de son connecteur actif. Avec une valeur autre que `auto`, l’édition échoue si un autre éditeur s’ouvre. |
+| `office.format` | `docx`, `odt` | `docx` | `docx` est édité par Collabora Office et par Euro-Office/OnlyOffice. `odt` : Collabora Office seulement. |
+| `office.editor` | `auto`, `collabora`, `euro-office` | `auto` | Contrôle, pas un choix : Nextcloud ouvre l’éditeur de son connecteur actif. Avec une valeur autre que `auto`, l’édition échoue si un autre éditeur s’ouvre. Pour Euro-Office/OnlyOffice, la valeur recommandée est `euro-office`. Les alias `nextcloud-office` et `onlyoffice` restent acceptés. |
 | `setup.roomAccess` | `public`, `invite` | `public` | `public` : salon ouvert par lien à tout utilisateur connecté. `invite` : salon privé, les comptes de test y sont ajoutés. |
 | `setup.concurrency` | nombre | 5 | Créations ou suppressions faites en parallèle par l’API. Baisser à 2 si le serveur sature. |
 | `setup.autoCleanup` | `false`, `"ifSuccess"`, `true` | `false` | Nettoyage en fin de test par le leader. `"ifSuccess"` : seulement si tous les utilisateurs ont rejoint l’appel, y sont restés et si l’édition a réussi. |
 | `setup.autoCleanupUsers` | `true`, `false` | `true` | Avec le nettoyage automatique, `false` garde les comptes et supprime le reste. |
 | `setup.disableFirstRunWizard` | `true`, `false` | `true` | Désactive l’assistant de première connexion de Nextcloud, qui masque l’interface des comptes neufs. |
+| `setup.relaxPasswordPolicy` | `true`, `false` | `true` | Avant de créer les comptes, assouplit la politique de mots de passe de Nextcloud et la rétablit au nettoyage. |
 
 ## Prérequis
 
-- Une instance Nextcloud de test avec Talk, un HPB et un serveur TURN, et un serveur d’édition (Collabora Office ou Nextcloud Office (Euro-Office)) pour tester l’édition, avec un seul connecteur d’édition actif. Sur une instance de production, il faut une autorisation claire et des ressources réservées.
+- Une instance Nextcloud de test avec Talk, un HPB et un serveur TURN, et un serveur d’édition (Collabora Office ou Euro-Office/OnlyOffice) pour tester l’édition, avec un seul connecteur d’édition actif. Sur une instance de production, il faut une autorisation claire et des ressources réservées.
 - Un compte admin Nextcloud, et aucun compte réel nommé `user` suivi de chiffres : le nettoyage par défaut supprime **tous** ces comptes.
 - Un ou plusieurs PC ou machines virtuelles Linux (par exemple Debian 13), avec [Node.js](https://nodejs.org/) 20 ou plus, Playwright et son Chromium, et [ffmpeg](https://ffmpeg.org/) pour créer les médias. [Grafana](https://grafana.com/) est optionnel.
 

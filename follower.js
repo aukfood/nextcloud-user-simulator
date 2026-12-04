@@ -63,7 +63,7 @@ async function waitRoomsReady(page, urls) {
         const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
         status = resp ? String(resp.status()) : '';
         await C.dismissOverlays(page, 'probe', log).catch(() => {});
-        await page.locator(`${C.SEL.startCall}, ${C.SEL.joinCall}`).first().waitFor({ timeout: 15000 });
+        await C.callButton(page, 'start').first().waitFor({ state: 'visible', timeout: 15000 });
         ok = true;
       } catch (e) { lastErr = e.message.split('\n')[0]; await C.sleep(3000); }
     }

@@ -102,10 +102,10 @@ ffmpeg -y -f lavfi -i "testsrc=size=1280x720:rate=5" -t 60 \
 cd ..
 ```
 
-## 6. Collabora Office ou Nextcloud Office (Euro-Office)
+## 6. Collabora Office ou Euro-Office/OnlyOffice
 
 Pour Collabora Office, rien à régler pour la page d’accueil ni la fenêtre d’avis : le script s’en occupe. Ne pas activer le mode « home » de Collabora Office pour un test de charge : il limite à 20 connexions et 10 documents.
 
-Pour Nextcloud Office (Euro-Office), rien à régler côté nextcloud-user-simulator. Dans Nextcloud, n’activer qu’un seul des deux connecteurs.
+Pour Euro-Office/OnlyOffice, rien à régler côté nextcloud-user-simulator. Dans Nextcloud, n’activer qu’un seul des deux connecteurs.
 
 Pour lancer un test, voir le [README.md](README.md).

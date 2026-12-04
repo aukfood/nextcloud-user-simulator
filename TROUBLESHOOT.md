@@ -10,14 +10,14 @@ Ouvrir le dernier journal dans `logs/`, chercher la **première** ligne `ERREUR`
 | Playwright signale un Chromium ou des bibliothèques manquants | Chromium ou ses dépendances système non installés. | `npx playwright install chromium`, puis `sudo npx playwright install-deps chromium` |
 | `ERREUR: fichiers média manquants:` | Fichier absent de `mediaDir`, ou `mediaDir` faux. | Créer les fichiers listés ([INSTALL.md](INSTALL.md), section Médias). Aucun n’est exigé en `office`. |
 | `mot de passe admin manquant` ou `mot de passe des comptes de test manquant` | Bloc `credentials` incomplet. | Renseigner `adminPassword` et `userPassword`, ou `NC_ADMIN_PASSWORD` et `NC_PASSWORD`. |
-| `création userNN refusée: HTTP …` | HTTP 401 : identifiants admin faux. Autre code : mot de passe refusé par la politique de Nextcloud. | Vérifier le compte admin, ou choisir un `userPassword` plus robuste. |
+| `création userNN refusée: HTTP …` | HTTP 401 : identifiants admin faux. Code 107 : mot de passe refusé par la politique de Nextcloud. | Vérifier le compte admin. Le setup assouplit cette politique tout seul, sauf si `setup.relaxPasswordPolicy` vaut `false`. Si le code 107 reste, lire le journal de préparation : l’API a pu exiger une confirmation du mot de passe admin. |
 
 ## Connexion et appel Talk
 
 | Symptôme | Cause | Solution |
 |---|---|---|
 | `userNN: ÉCHEC à l'étape "connexion"` | URL ou mot de passe faux, SSO ou second facteur à la place du formulaire Nextcloud, serveur saturé. | Vérifier `baseUrl` et `userPassword`. L’outil attend le formulaire de connexion standard. |
-| `userNN: ÉCHEC à l'étape "clic sur le bouton d'appel"` | Bouton d’appel introuvable en 30 s : interface ni en français ni en anglais, libellé changé dans une nouvelle version de Talk. | Voir `artifacts/fail-userNN.png`. Adapter `SEL.startCall` et `SEL.joinCall` dans `lib/common.js`. |
+| `userNN: ÉCHEC à l'étape "clic sur le bouton d'appel"` | Bouton d’appel introuvable en 30 s : interface ni en français ni en anglais, libellé changé dans une nouvelle version de Talk. Le message d’échec liste les boutons visibles. | Voir `artifacts/fail-userNN.png` et la liste des boutons visibles dans le log. Adapter `SEL.startCall` ou `CALL_BUTTON_NAMES` dans `lib/common.js`. |
 
 ## TURN et certificats
 
@@ -31,7 +31,7 @@ Ouvrir le dernier journal dans `logs/`, chercher la **première** ligne `ERREUR`
 | Symptôme | Cause | Solution |
 |---|---|---|
 | `userNN: ÉCHEC partage d'écran (…)` | Bouton de partage introuvable dans cette version de Talk, ou `screen1.mp4` absent ou mal encodé. | Le journal liste les `boutons visibles`, capture dans `artifacts/share-userNN.png`. Réencoder le MP4 en H.264 baseline ([INSTALL.md](INSTALL.md)). |
-| `userNN: ÉCHEC édition (éditeur introuvable (voir capture))` ou `Éditeur attendu : …, ouvert : …` | Aucun ou plusieurs connecteurs d’édition actifs, document non partagé, serveur Collabora Office injoignable. | N’activer qu’un connecteur dans Nextcloud, voir `artifacts/office-userNN.png`, ouvrir le document à la main avec le même compte. |
+| `userNN: ÉCHEC édition (éditeur introuvable (voir capture))` ou `Éditeur attendu : …, ouvert : …` | Aucun ou plusieurs connecteurs d’édition actifs, document non partagé, serveur d’édition (Collabora Office ou Euro-Office/OnlyOffice) injoignable. | N’activer qu’un connecteur dans Nextcloud, voir `artifacts/office-userNN.png`, ouvrir le document à la main avec le même compte. Si l’édition échoue encore avec Euro-Office/OnlyOffice, faire un test Talk seul (`"scenarioType": "talk"`). |
 | `document Collabora toujours en chargement (ou en lecture seule) après 60 s` | Serveur d’édition ou PC de test saturé, ou document en lecture seule. | Moins d’éditeurs. Garder `"format": "docx"`. |
 
 ## Plusieurs PC

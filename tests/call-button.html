@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Bouton d'appel Talk (maquette)</title></head>
+<body>
+<!--
+  Maquettes du bouton d'appel, d'après nextcloud/spreed et nextcloud-vue (voir tests/call-button.mjs).
+  Talk 25/26, bouton scindé (NcActions inline=1): le conteneur est un div, le bouton principal porte
+  start-call-button--split, la flèche est .action-item__menutoggle.
+-->
+<section id="split-fr">
+  <div class="action-items action-item--primary join-call join-call-actions--split">
+    <button class="button-vue action-item action-item--single start-call-button--split" aria-label="Lancer l'appel" type="button" onclick="window.__clicked='split-main'">
+      <span class="button-vue__wrapper"><span class="button-vue__text">Lancer l'appel</span></span>
+    </button>
+    <div class="action-item">
+      <button class="button-vue action-item__menutoggle" aria-label="Plus d'actions" type="button" onclick="window.__clicked='split-arrow'"></button>
+    </div>
+  </div>
+  <!-- menu de la flèche (fermé: caché), contient l'appel silencieux -->
+  <ul role="menu" style="display:none">
+    <li class="action"><button class="action-button" role="menuitem" onclick="window.__clicked='silent'">Lancer silencieusement l'appel</button></li>
+  </ul>
+</section>
+
+<!-- Talk 22 à 24, ou appel déjà en cours: bouton simple class="join-call" -->
+<section id="simple-join">
+  <button class="button-vue join-call" aria-label="Rejoindre l'appel" type="button" onclick="window.__clicked='simple-join'">
+    <span class="button-vue__wrapper"><span class="button-vue__text">Rejoindre l'appel</span></span>
+  </button>
+</section>
+
+<!-- Talk 15 à 21: id="call_button", sans aria-label -->
+<section id="old-start">
+  <div><button id="call_button" type="button" onclick="window.__clicked='old-start'">Démarrer l'appel</button></div>
+</section>
+
+<!-- Talk 25/26, barre du bas: bouton simple pour quitter, et menu "Quitter la conversation" dans la liste des salons -->
+<section id="leave-simple">
+  <button class="button-vue leave-call" aria-label="Quitter l'appel" type="button" onclick="window.__clicked='leave-simple'">Quitter l'appel</button>
+  <ul role="menu"><li class="action"><button class="action-button" role="menuitem" onclick="window.__clicked='leave-conversation'">Quitter la conversation</button></li></ul>
+</section>
+
+<!-- Talk 25/26, modérateur: bouton scindé pour quitter -->
+<section id="leave-split">
+  <div class="action-items leave-call leave-call-actions--split call-button">
+    <button class="button-vue action-item action-item--single leave-call-button--split" aria-label="Quitter l'appel" type="button" onclick="window.__clicked='leave-split-main'">Quitter l'appel</button>
+    <div class="action-item">
+      <button class="button-vue action-item__menutoggle" aria-label="Plus d'actions" type="button" onclick="window.__clicked='leave-split-arrow'"></button>
+    </div>
+  </div>
+  <ul role="menu" style="display:none">
+    <li class="action"><button class="action-button" role="menuitem">Mettre fin à l'appel pour tout le monde</button></li>
+  </ul>
+</section>
+
+<!-- Repli par nom accessible seulement: bouton sans classe connue (EN) -->
+<section id="fallback-en">
+  <button type="button" onclick="window.__clicked='fallback-en'">Start call</button>
+  <button type="button" style="display:none" onclick="window.__clicked='fallback-en-silent'">Start call silently</button>
+</section>
+</body>
+</html>

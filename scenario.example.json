@@ -10,7 +10,7 @@
     "adminPassword": "<MOT_DE_PASSE_ADMIN>",
     "userPassword": "<MOT_DE_PASSE_DES_COMPTES_DE_TEST>"
   },
-  "_scenarioType": "talk = appels seulement / office = édition de documents seulement, sans appel (totalUsers est alors ignoré, garder la ligne; Collabora Office ou Nextcloud Office (Euro-Office)) / mixed = appels + documents en même temps",
+  "_scenarioType": "talk = appels seulement / office = édition de documents seulement, sans appel (totalUsers est alors ignoré, garder la ligne; Collabora Office ou Euro-Office/OnlyOffice) / mixed = appels + documents en même temps",
   "scenarioType": "talk",
   "_totalUsers": "Nombre d'utilisateurs simulés dans l'appel, répartis en alternance entre les salons",
   "totalUsers": 6,
@@ -51,9 +51,9 @@
     "durationSec": 240,
     "joinIntervalSec": 1,
     "folder": "loadtest-docs",
-    "_format": "docx (défaut) = édité par Collabora Office et par Nextcloud Office (Euro-Office) / odt = Collabora Office seulement (Euro-Office n'édite pas l'ODT). Changer l'extension et le contenu des documents créés par setup; l'éditeur est reconnu tout seul",
+    "_format": "docx (défaut) = édité par Collabora Office et par Euro-Office/OnlyOffice / odt = Collabora Office seulement (Euro-Office/OnlyOffice n'édite pas l'ODT). Changer l'extension et le contenu des documents créés par setup; l'éditeur est reconnu tout seul",
     "format": "docx",
-    "_editor": "Contrôle seulement (Nextcloud choisit l'éditeur ouvert): auto = accepte celui qui s'ouvre / collabora = échoue si ce n'est pas Collabora Office / nextcloud-office = échoue si ce n'est pas Nextcloud Office (Euro-Office). Un seul connecteur devrait être activé dans Nextcloud",
+    "_editor": "Contrôle seulement (Nextcloud choisit l'éditeur ouvert): auto = accepte celui qui s'ouvre / collabora = échoue si ce n'est pas Collabora Office / euro-office (recommandé) = échoue si ce n'est pas Euro-Office/OnlyOffice (alias acceptés: nextcloud-office, onlyoffice). Un seul connecteur devrait être activé dans Nextcloud",
     "editor": "auto"
   },
   "setup": {
@@ -66,6 +66,8 @@
     "_autoCleanupUsers": "Avec autoCleanup actif: false = supprime les salons et documents mais garde les utilisateurs. Défaut: true",
     "autoCleanupUsers": true,
     "_disableFirstRunWizard": "false = ne pas désactiver l'assistant de première connexion de Nextcloud (laisser true ou retirer la ligne sinon)",
-    "disableFirstRunWizard": true
+    "disableFirstRunWizard": true,
+    "_relaxPasswordPolicy": "false = ne pas assouplir la politique de mots de passe de Nextcloud avant de créer les comptes de test (laisser true ou retirer la ligne sinon). La politique d'origine est rétablie au nettoyage",
+    "relaxPasswordPolicy": true
   }
 }
