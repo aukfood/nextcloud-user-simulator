@@ -18,9 +18,9 @@
 import fs from 'node:fs';
 import * as C from './lib/common.js';
 import { markPhase, writeRunInfo, flushMetrics } from './lib/metrics.js';
-import { runParticipants } from './lib/runner.js';
+import { runParticipants, bilanLine } from './lib/runner.js';
 import { provision, cleanup } from './lib/provision.js';
-import { officePlan, editorLabel } from './lib/office.js';
+import { officePlan } from './lib/office.js';
 
 const scenarioFile = process.argv[2] || 'scenario.json';
 if (!fs.existsSync(scenarioFile)) {
@@ -65,10 +65,7 @@ const EDITOR_TO = process.env.EDITOR_TO ? parseInt(process.env.EDITOR_TO, 10) : 
   // t0 = START_AT si fourni, sinon maintenant
   const t0 = C.parseStartAt(process.env.START_AT, log) ?? Date.now();
   const result = await runParticipants({ cfg, from: USER_FROM, to: USER_TO, roomUrls, t0, log, editorFrom: EDITOR_FROM, editorTo: EDITOR_TO });
-  const ed = result.office?.detected ? ` Éditeur utilisé : ${editorLabel(result.office.detected)}.` : '';
-  const cb = result.office ? ` Édition: ${result.office.ok} éditeur(s) ok, ${result.office.failed} en échec.${ed}` : '';
-  if (C.scenarioType(cfg) === 'office') log(`Bilan:${cb}`);
-  else log(`Bilan: ${result.joined}/${result.expected} utilisateurs ont rejoint l'appel, ${result.inCallEnd}/${result.expected} y étaient encore à la fin, ${result.left} ont quitté l'appel proprement${result.leaveFailed ? ` (${result.leaveFailed} sortie(s) non confirmée(s))` : ''}.${cb}`);
+  log(bilanLine(cfg, result));
 
   // --- Nettoyage automatique (option "setup.autoCleanup") ---
   //   false (défaut)  : pas de nettoyage (faire: node cleanup.js scenario.json)

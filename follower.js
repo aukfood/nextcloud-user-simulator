@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import * as C from './lib/common.js';
 import { markPhase, writeRunInfo, flushMetrics } from './lib/metrics.js';
-import { runParticipants } from './lib/runner.js';
+import { runParticipants, bilanLine } from './lib/runner.js';
 
 const scenarioFile = process.argv[2] || 'scenario.json';
 if (!fs.existsSync(scenarioFile)) {
@@ -104,6 +104,7 @@ async function waitRoomsReady(page, urls) {
   if (!process.env.START_AT) log('ATTENTION: START_AT absent, le follower démarre maintenant: pas aligné avec le leader.');
   const t0 = C.parseStartAt(process.env.START_AT, log) ?? Date.now();
   const result = await runParticipants({ cfg, from: USER_FROM, to: USER_TO, roomUrls, t0, log, editorFrom: EDITOR_FROM, editorTo: EDITOR_TO });
+  log(bilanLine(cfg, result)); // bilan de la plage de CE PC (même format que le leader)
   await flushMetrics();
   process.exit(result.success ? 0 : 2); // 2 = test incomplet
 })().catch((e) => { log(`ERREUR FATALE: ${e.stack}`); process.exit(1); });
