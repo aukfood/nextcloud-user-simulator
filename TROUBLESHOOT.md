@@ -18,6 +18,7 @@ Ouvrir le dernier journal dans `logs/`, chercher la **première** ligne `ERREUR`
 |---|---|---|
 | `userNN: ÉCHEC à l'étape "connexion"` | URL ou mot de passe faux, SSO ou second facteur à la place du formulaire Nextcloud, serveur saturé. | Vérifier `baseUrl` et `userPassword`. L’outil attend le formulaire de connexion standard. |
 | `userNN: ÉCHEC à l'étape "clic sur le bouton d'appel"` | Bouton d’appel introuvable en 30 s : interface ni en français ni en anglais, libellé changé dans une nouvelle version de Talk. Le message d’échec liste les boutons visibles. | Voir `artifacts/fail-userNN.png` et la liste des boutons visibles dans le log. Adapter `SEL.startCall` ou `CALL_BUTTON_NAMES` dans `lib/common.js`. |
+| `userNN: ATTENTION sortie de l'appel non confirmée` | Le bouton « Quitter l'appel » est resté visible, ou « Rejoindre l'appel » n’est pas réapparu. | Voir `artifacts/leave-userNN.png` et les boutons visibles dans le journal. |
 
 ## TURN et certificats
 
