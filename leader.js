@@ -89,6 +89,10 @@ const EDITOR_TO = process.env.EDITOR_TO ? parseInt(process.env.EDITOR_TO, 10) : 
   } else {
     log('Nettoyage automatique désactivé (setup.autoCleanup). Pour supprimer : node cleanup.js scenario.json');
   }
+  // Aperçus Euro-Office/OnlyOffice (setup.disableOfficePreviews): si le nettoyage n'a pas eu lieu, ils restent désactivés.
+  if (cfg.setup?.disableOfficePreviews === true && fs.existsSync('logs/office-previews.json')) {
+    log('ATTENTION: aperçus Euro-Office/OnlyOffice encore désactivés (valeur d\'origine dans logs/office-previews.json). Ils sont rétablis par le nettoyage: node cleanup.js scenario.json');
+  }
   await flushMetrics();
   process.exit(result.success ? 0 : 2); // 2 = test incomplet
 })().catch((e) => { log(`ERREUR FATALE: ${e.stack}`); process.exit(1); });

@@ -131,6 +131,7 @@ Avec ce scénario, les fichiers média exigés sont `cam1.y4m` à `cam3.y4m`, `a
 | `setup.autoCleanupUsers` | `true`, `false` | `true` | Avec le nettoyage automatique, `false` garde les comptes et supprime le reste. |
 | `setup.disableFirstRunWizard` | `true`, `false` | `true` | Désactive l’assistant de première connexion de Nextcloud, qui masque l’interface des comptes neufs. |
 | `setup.relaxPasswordPolicy` | `true`, `false` | `true` | Avant de créer les comptes, assouplit la politique de mots de passe de Nextcloud et la rétablit au nettoyage. |
+| `setup.disableOfficePreviews` | `true`, `false` | `false` | `true` : désactive les aperçus (vignettes) du connecteur Euro-Office/OnlyOffice pendant le test, pour alléger le serveur d’édition. Le réglage d’origine est rétabli au nettoyage : avec `autoCleanup` ou avec `node cleanup.js scenario.json`. |
 
 ## Prérequis
 

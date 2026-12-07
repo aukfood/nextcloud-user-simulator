@@ -4,6 +4,8 @@
  *    des comptes neufs (désactivable avec "setup": {"disableFirstRunWizard": false})
  *  - assouplit la politique de mots de passe (password_policy) pour les comptes de test,
  *    puis la rétablit au nettoyage (désactivable avec "setup": {"relaxPasswordPolicy": false})
+ *  - désactive les aperçus (vignettes) du connecteur Euro-Office/OnlyOffice, puis les rétablit au nettoyage
+ *    (désactivé par défaut: activer avec "setup": {"disableOfficePreviews": true})
  *  - crée les utilisateurs et les salons Talk par l'API.
  * (leader.js fait la même préparation tout seul: setup.js sert à préparer sans lancer de test.)
  *   node setup.js scenario.json

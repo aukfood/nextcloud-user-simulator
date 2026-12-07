@@ -1,5 +1,6 @@
 /**
  * Supprime les salons et les utilisateurs de test.
+ * Rétablit aussi la politique de mots de passe et les aperçus Euro-Office/OnlyOffice modifiés par la préparation.
  * Par défaut, tous les salons "loadtest-*" et tous les comptes "userNN". Vérifier qu'aucun vrai compte userNN n'existe sur l'instance.
  *   node cleanup.js scenario.json                 supprime TOUS les salons "loadtest-*" et TOUS les "userNN"
  *   node cleanup.js scenario.json --rooms-only    seulement les salons (garde les utilisateurs)
