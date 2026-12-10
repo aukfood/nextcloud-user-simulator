@@ -18,7 +18,7 @@ Installation : [INSTALL.md](INSTALL.md). Dépannage : [TROUBLESHOOT.md](TROUBLES
 | Webcam et micro | Envoie une fausse caméra (`cam1.y4m` à `cam3.y4m`) et un faux micro (`audio1.wav` à `audio3.wav`). | `videoPercent`, `audioPercent` |
 | Partager son écran | Diffuse `screen1.mp4` pendant une fenêtre de temps. | `screenShare` |
 | Éditer un document | Tape en boucle « Charge de test userNN » dans son propre paragraphe d’un document partagé. | `office` |
-| Passer par TURN | Force l’audio et la vidéo par le relais TURN, en UDP, TCP ou TLS si besoin. | `forceTurn`, `turnTransport` |
+| Passer par TURN | Force l’audio et la vidéo par le relais TURN, en UDP, TCP ou TLS si besoin, pour tous ou pour une partie des utilisateurs. | `forceTurn`, `turnTransport`, `turnTlsPercent` |
 
 Un utilisateur sans webcam ou sans micro n’envoie rien sur la piste concernée. La messagerie de Talk n’est pas simulée, car sa charge est négligeable.
 
@@ -109,6 +109,7 @@ Avec ce scénario, les fichiers média exigés sont `cam1.y4m` à `cam3.y4m`, `a
 | `audioPercent` | 0 à 100 | 100 | Part des utilisateurs de **chaque salon** qui ont un micro actif. |
 | `forceTurn` | `off`, `udp`, `relay`, `tcp` | `off` | `off` : connexions directes autorisées. `udp` ou `relay` : relais TURN obligatoire. `tcp` : ancien mode, peu fiable, préférer `turnTransport`. |
 | `turnTransport` | `any`, `udp`, `tcp`, `tls` | `any` | Transport vers le serveur TURN. Avec `udp`, `tcp` ou `tls`, le relais est forcé même si `forceTurn` vaut `off`. |
+| `turnTlsPercent` | 0 à 100 | 0 | % des utilisateurs forcés en TURN TLS (`turns:`). Pour un test réaliste, laisser `forceTurn` sur `off` et `turnTransport` sur `any`. |
 | `mediaDir` | chemin | obligatoire en `talk` et `mixed` | Dossier des fichiers média, par exemple `./media`. |
 | `metrics.statsIntervalSec` | secondes | 10 | Fréquence des relevés WebRTC et de la charge du PC de test. `0` désactive ces relevés, y compris l’alerte de saturation. |
 | `screenShare.enabled` | `true`, `false` | `false` | Active le partage d’écran (ignoré en `office`). |

@@ -88,8 +88,8 @@ async function waitRoomsReady(page, urls) {
 (async () => {
   const roomUrls = officeOnly ? [] : loadRoomUrls(); // office seul: pas de salon
   C.assertFiles(C.requiredMedia(cfg, USER_FROM, USER_TO), log);
-  writeRunInfo({ role: 'follower', cfg, userFrom: USER_FROM, userTo: USER_TO, turnMode: C.turnMode(cfg), turnTransport: C.turnTransport(cfg), scenarioType: C.scenarioType(cfg) });
-  markPhase('setup', { role: 'follower', turnMode: C.turnMode(cfg), turnTransport: C.turnTransport(cfg), scenarioType: C.scenarioType(cfg) }, log);
+  writeRunInfo({ role: 'follower', cfg, userFrom: USER_FROM, userTo: USER_TO, turnMode: C.turnMode(cfg), turnTransport: C.turnTransport(cfg), turnTlsPercent: C.turnTlsPercent(cfg), scenarioType: C.scenarioType(cfg) });
+  markPhase('setup', { role: 'follower', turnMode: C.turnMode(cfg), turnTransport: C.turnTransport(cfg), turnTlsPercent: C.turnTlsPercent(cfg), scenarioType: C.scenarioType(cfg) }, log);
 
   // Vérification que les salons existent (via le 1er utilisateur du follower)
   if (!officeOnly) {

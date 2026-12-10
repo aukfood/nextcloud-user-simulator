@@ -49,8 +49,8 @@ const EDITOR_TO = process.env.EDITOR_TO ? parseInt(process.env.EDITOR_TO, 10) : 
       + (USER_TO === cfg.totalUsers && USER_FROM === 1 ? ' Si un PC follower est utilisé, définir USER_TO ici pour ne pas doubler ses utilisateurs.' : ''));
   }
   C.assertFiles(C.requiredMedia(cfg, USER_FROM, USER_TO), log);
-  writeRunInfo({ role: 'leader', cfg, userFrom: USER_FROM, userTo: USER_TO, turnMode: C.turnMode(cfg), turnTransport: C.turnTransport(cfg), scenarioType: C.scenarioType(cfg) });
-  markPhase('setup', { role: 'leader', turnMode: C.turnMode(cfg), turnTransport: C.turnTransport(cfg), scenarioType: C.scenarioType(cfg) }, log);
+  writeRunInfo({ role: 'leader', cfg, userFrom: USER_FROM, userTo: USER_TO, turnMode: C.turnMode(cfg), turnTransport: C.turnTransport(cfg), turnTlsPercent: C.turnTlsPercent(cfg), scenarioType: C.scenarioType(cfg) });
+  markPhase('setup', { role: 'leader', turnMode: C.turnMode(cfg), turnTransport: C.turnTransport(cfg), turnTlsPercent: C.turnTlsPercent(cfg), scenarioType: C.scenarioType(cfg) }, log);
 
   // --- Préparation par l'API: utilisateurs + salons (le leader est le SEUL à le faire) ---
   // Nécessite credentials.adminPassword dans scenario.json.

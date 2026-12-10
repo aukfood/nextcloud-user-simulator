@@ -28,6 +28,8 @@
   "forceTurn": "off",
   "_turnTransport": "Transport vers le TURN: any = tout ce que Talk annonce / udp = turn:...?transport=udp / tcp = turn:...?transport=tcp (TCP simple) / tls = turns: (TLS). Si udp, tcp ou tls: le relais est forcé même si forceTurn vaut off",
   "turnTransport": "any",
+  "_turnTlsPercent": "% des utilisateurs forcés en TURN TLS (turns:), de 0 à 100, défaut 0. Pour un test réaliste, laisser forceTurn sur off et turnTransport sur any",
+  "turnTlsPercent": 0,
   "_mediaDir": "Dossier des médias : ./media",
   "mediaDir": "./media",
   "metrics": {
