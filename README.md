@@ -1,6 +1,6 @@
 # nextcloud-user-simulator
 
-L'outil **nextcloud-user-simulator** est un ensemble de scripts [Playwright](https://playwright.dev/) qui simule de vrais utilisateurs [Nextcloud](https://nextcloud.com/) pour mesurer la charge des serveurs. Chaque utilisateur simulé est un navigateur [Chromium](https://www.chromium.org/) sans interface graphique (headless) : il se connecte, rejoint un appel [Nextcloud Talk](https://nextcloud.com/talk/) avec une fausse webcam et un faux micro, partage son écran ou édite un document dans [Collabora Office](https://www.collaboraonline.com/) ou [Euro-Office/OnlyOffice](https://github.com/Euro-Office). L'outil est développé avec l’aide d’assistants IA.
+L'outil **nextcloud-user-simulator (NUSim)** est un ensemble de scripts [Playwright](https://playwright.dev/) qui simule de vrais utilisateurs [Nextcloud](https://nextcloud.com/) pour mesurer la charge des serveurs. Chaque utilisateur simulé est un navigateur [Chromium](https://www.chromium.org/) sans interface graphique (headless) : il se connecte, rejoint un appel [Nextcloud Talk](https://nextcloud.com/talk/) avec une fausse webcam et un faux micro, partage son écran ou édite un document dans [Collabora Office](https://www.collaboraonline.com/) ou [Euro-Office/OnlyOffice](https://github.com/Euro-Office). L'outil est développé avec l’aide d’assistants IA.
 
 Le HPB (*High Performance Backend*) est le serveur de signalisation de Talk. TURN (*Traversal Using Relays around NAT*) est le relais qui fait passer l’audio et la vidéo quand une connexion directe est impossible.
 
